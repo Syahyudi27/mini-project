@@ -1,0 +1,104 @@
+@startuml leasing_
+
+skinparam linetype ortho
+
+entity MOTORS {
+    motors_id SERIAL <<pk>>
+    --
+    motor_name varchar(100)
+    category varchar(50)
+    sub_category varchar(50)
+    price_otr numeric(15, 2)
+    features text
+    image_url text
+    --
+    created_at timestamp
+    updated_at timestamp
+}
+
+entity PROMO {
+    promo_id SERIAL <<pk>>
+    --
+    promo_name varchar(100)
+    discount_amount numeric(15, 2)
+    --
+    created_at timestamp
+    updated_at timestamp
+}
+
+entity OFFICERS {
+    officers_id SERIAL <<pk>>
+    --
+    username varchar(50)
+    password varchar(255)
+    --
+    created_at timestamp
+    updated_at timestamp
+}
+
+entity DEALERS {
+    dealers_id SERIAL <<pk>>
+    --
+    dealer_name varchar(100)
+    address text
+    --
+    created_at timestamp
+    updated_at timestamp
+}
+
+entity CUSTOMER {
+    cust_id SERIAL <<pk>>
+    --
+    cust_name varchar(55)
+    email varchar(50)
+    phone_number varchar(20)
+    cust_address varchar(255)
+    --
+    created_at timestamp
+    updated_at timestamp
+}
+
+entity ORDERS {
+    orders_id SERIAL <<pk>>
+    --
+    order_date timestamp
+    tenor int
+    down_payment numeric(15, 2)
+    admin_fee numeric(15, 2)
+    insurance_fee numeric(15, 2)
+    fidusia_fee numeric(15, 2)
+    materai_fee numeric(15, 2)
+    total_bill numeric(15, 2)
+    installment_per_month numeric(15, 2)
+    --
+    cust_id int <<fk>>
+    motor_id int <<fk>>
+    promo_id int <<fk>>
+    officers_id int <<fk>>
+    dealers_id int <<fk>>
+    --
+    created_at timestamp
+    updated_at timestamp
+}
+
+entity ORDER_STATUSES {
+    status_id SERIAL <<pk>>
+    --
+    status_label varchar(100)
+    is_completed boolean
+    completed_at timestamp
+    --
+    orders_id int <<fk>>
+    --
+    created_at timestamp
+    updated_at timestamp
+}
+
+CUSTOMER ||-right-o{ ORDERS
+MOTORS ||-down-o{ ORDERS
+PROMO |o-down-o{ ORDERS
+OFFICERS ||-left-o{ ORDERS
+DEALERS ||-left-o{ ORDERS
+ORDERS ||-down-o{ ORDER_STATUSES
+
+@enduml
